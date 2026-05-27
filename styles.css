@@ -1,0 +1,454 @@
+/* ==================== 容器基础 ==================== */
+.hermes-chat-container {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	background: var(--background-primary);
+}
+
+/* ==================== 顶部标题栏 ==================== */
+.hermes-chat-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 14px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	background: var(--background-secondary);
+	flex-shrink: 0;
+}
+.hermes-chat-title-area { display: flex; flex-direction: column; gap: 2px; }
+.hermes-chat-title { font-weight: 600; font-size: 14px; color: var(--text-normal); }
+.hermes-chat-subtitle { font-size: 11px; color: var(--text-muted); }
+.hermes-chat-header-actions { display: flex; gap: 6px; }
+
+/* ==================== 通用按钮 ==================== */
+.hermes-btn {
+	padding: 5px 10px; border: 1px solid var(--background-modifier-border);
+	border-radius: 5px; background: var(--background-primary); color: var(--text-normal);
+	cursor: pointer; font-size: 12px; line-height: 1.4;
+	transition: background 0.15s, border-color 0.15s; white-space: nowrap;
+}
+.hermes-btn:hover { background: var(--background-modifier-hover); border-color: var(--text-muted); }
+.hermes-btn:active { background: var(--background-modifier-active); }
+.hermes-btn-sm { padding: 3px 8px; font-size: 11px; }
+.hermes-btn-primary {
+	background: var(--interactive-accent); color: var(--text-on-accent);
+	border-color: var(--interactive-accent); font-weight: 500;
+}
+.hermes-btn-primary:hover { background: var(--interactive-accent-hover); border-color: var(--interactive-accent-hover); }
+.hermes-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(30%); }
+.hermes-btn-stop { background: var(--text-error); color: #fff; border-color: var(--text-error); }
+
+/* ==================== 主布局：侧边栏+聊天区 ==================== */
+.hermes-main-area { display: flex; flex: 1; overflow: hidden; }
+.hermes-conv-sidebar {
+	width: 220px; border-right: 1px solid var(--background-modifier-border);
+	background: var(--background-secondary); overflow-y: auto; flex-shrink: 0;
+}
+.hermes-chat-right { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* ==================== Agent 选择器 ==================== */
+.hermes-selector-area { padding: 6px 14px; border-bottom: 1px solid var(--background-modifier-border); }
+.agent-selector { display: flex; gap: 6px; }
+.agent-select-btn {
+	flex: 1; padding: 6px 8px; border: 2px solid var(--background-modifier-border);
+	border-radius: 6px; background: var(--background-primary); color: var(--text-normal);
+	cursor: pointer; font-size: 12px; font-weight: 500; transition: all 0.15s;
+}
+.agent-select-btn:hover { border-color: var(--text-muted); }
+.agent-select-active { border-color: var(--interactive-accent); background: var(--interactive-accent); color: var(--text-on-accent); }
+.agent-select-hermes.agent-select-active { border-color: #4caf50; background: #4caf50; }
+.agent-select-cc.agent-select-active { border-color: #9c27b0; background: #9c27b0; }
+.agent-select-compare.agent-select-active { border-color: #ff9800; background: #ff9800; }
+
+/* ==================== 欢迎页 ==================== */
+.hermes-welcome {
+	display: flex; flex-direction: column; align-items: center;
+	justify-content: center; height: 100%; text-align: center;
+	padding: 24px; color: var(--text-muted);
+}
+.hermes-welcome-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.6; }
+.hermes-welcome h3 { margin: 0 0 8px 0; font-size: 16px; color: var(--text-normal); font-weight: 600; }
+.hermes-welcome p { margin: 4px 0; font-size: 13px; line-height: 1.5; }
+.hermes-welcome-hint { font-size: 12px !important; opacity: 0.6; }
+
+/* ==================== 消息区域 ==================== */
+.hermes-chat-messages { flex: 1; overflow-y: auto; padding: 14px; scroll-behavior: smooth; }
+.hermes-message {
+	margin-bottom: 14px; padding: 10px 14px; border-radius: 10px;
+	max-width: 92%; animation: hermes-fade-in 0.2s ease;
+}
+@keyframes hermes-fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 用户消息(右侧) */
+.hermes-message-user { margin-left: auto; background: var(--interactive-accent); color: var(--text-on-accent); border-bottom-right-radius: 4px; }
+.hermes-message-user .hermes-message-role { color: var(--text-on-accent); opacity: 0.8; }
+
+/* 助手消息(左侧) */
+.hermes-message-assistant { margin-right: auto; background: var(--background-secondary); border: 1px solid var(--background-modifier-border); border-bottom-left-radius: 4px; color: var(--text-normal); }
+
+/* Agent 边框颜色 */
+.msg-agent-hermes { border-left: 3px solid #4caf50 !important; }
+.msg-agent-cc { border-left: 3px solid #9c27b0 !important; }
+
+/* 系统消息 */
+.hermes-message-system {
+	margin: 0 auto 8px auto; max-width: 98%;
+	background: var(--background-secondary-alt);
+	border: 1px dashed var(--background-modifier-border);
+	font-size: 12px; opacity: 0.85; border-radius: 8px;
+}
+
+/* 消息角色标签 */
+.hermes-message-role { font-size: 11px; font-weight: 600; margin-bottom: 4px; opacity: 0.65; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px; }
+.msg-token-info { font-size: 10px; opacity: 0.6; font-weight: 400; }
+.msg-actions { margin-left: auto; display: flex; gap: 2px; }
+.msg-action-btn { background: none; border: none; cursor: pointer; font-size: 12px; padding: 1px 3px; border-radius: 3px; opacity: 0.5; }
+.msg-action-btn:hover { opacity: 1; background: var(--background-modifier-hover); }
+
+/* 消息内容 (Markdown) */
+.hermes-message-content { font-size: 13px; line-height: 1.6; word-break: break-word; }
+.hermes-message-content p { margin: 0 0 8px 0; }
+.hermes-message-content p:last-child { margin-bottom: 0; }
+.hermes-message-content pre {
+	background: var(--background-primary); border: 1px solid var(--background-modifier-border);
+	border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 12px; margin: 8px 0;
+	position: relative;
+}
+.hermes-message-content code { font-family: var(--font-monospace); font-size: 12px; background: var(--background-primary-alt); padding: 1px 5px; border-radius: 3px; }
+.hermes-message-content pre code { background: none; padding: 0; border-radius: 0; font-size: 12px; }
+.hermes-message-content ul, .hermes-message-content ol { padding-left: 20px; margin: 6px 0; }
+.hermes-message-content li { margin-bottom: 2px; }
+.hermes-message-content blockquote {
+	border-left: 3px solid var(--interactive-accent); margin: 8px 0;
+	padding: 4px 12px; color: var(--text-muted); background: var(--background-primary); border-radius: 0 4px 4px 0;
+}
+.hermes-message-content table { border-collapse: collapse; margin: 8px 0; font-size: 12px; width: 100%; }
+.hermes-message-content th, .hermes-message-content td { border: 1px solid var(--background-modifier-border); padding: 5px 10px; text-align: left; }
+.hermes-message-content th { background: var(--background-secondary-alt); font-weight: 600; }
+.hermes-message-content hr { border: none; border-top: 1px solid var(--background-modifier-border); margin: 12px 0; }
+.hermes-message-content a { color: var(--link-color); text-decoration: none; }
+.hermes-message-content a:hover { text-decoration: underline; }
+.hermes-message-content img { max-width: 100%; border-radius: 6px; margin: 4px 0; }
+.hermes-message-content strong { font-weight: 600; }
+.hermes-message-content em { font-style: italic; }
+.hermes-message-content h1, .hermes-message-content h2, .hermes-message-content h3, .hermes-message-content h4 { margin: 12px 0 6px 0; font-weight: 600; line-height: 1.3; color: var(--text-normal); }
+.hermes-message-content h1 { font-size: 18px; border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 4px; }
+.hermes-message-content h2 { font-size: 16px; }
+.hermes-message-content h3 { font-size: 14px; }
+.hermes-message-content h4 { font-size: 13px; }
+
+/* 对比模式 */
+.compare-wrapper { display: flex; gap: 8px; margin-bottom: 14px; }
+.compare-col { flex: 1; min-width: 0; }
+.compare-col-hermes { border: 1px solid #4caf50; border-radius: 10px; padding: 10px; background: rgba(76, 175, 80, 0.05); }
+.compare-col-cc { border: 1px solid #9c27b0; border-radius: 10px; padding: 10px; background: rgba(156, 39, 176, 0.05); }
+.compare-header { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+
+/* ==================== 文件上传 ==================== */
+.hermes-upload-area { padding: 0 14px; flex-shrink: 0; }
+.file-upload-area { border: 1px dashed var(--background-modifier-border); border-radius: 8px; padding: 6px 10px; margin-bottom: 4px; transition: border-color 0.2s; }
+.file-upload-dragover { border-color: var(--interactive-accent); background: rgba(var(--interactive-accent-rgb), 0.05); }
+.file-upload-toolbar { display: flex; gap: 6px; align-items: center; }
+.file-upload-input { display: none; }
+.file-upload-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.file-upload-item {
+	display: flex; align-items: center; gap: 4px;
+	padding: 3px 8px; background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border); border-radius: 6px; font-size: 11px;
+}
+.file-upload-icon { font-size: 14px; }
+.file-upload-info { display: flex; flex-direction: column; }
+.file-upload-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-upload-size { font-size: 10px; color: var(--text-muted); }
+.file-upload-remove { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 12px; padding: 0 2px; }
+.file-upload-remove:hover { color: var(--text-error); }
+
+/* ==================== 模型控制条 ==================== */
+.hermes-model-bar { display: flex; gap: 8px; align-items: center; padding: 4px 0; font-size: 11px; color: var(--text-muted); }
+.hermes-model-input { width: 56px; padding: 2px 6px; border: 1px solid var(--background-modifier-border); border-radius: 4px; font-size: 11px; background: var(--background-primary); color: var(--text-normal); }
+
+/* ==================== 输入区 ==================== */
+.hermes-chat-input-area {
+	display: flex; flex-direction: column; gap: 6px;
+	padding: 10px 14px; border-top: 1px solid var(--background-modifier-border);
+	background: var(--background-secondary); flex-shrink: 0;
+}
+.hermes-input-row { display: flex; gap: 8px; align-items: flex-end; }
+.hermes-chat-input {
+	flex: 1; resize: none; border: 1px solid var(--background-modifier-border);
+	border-radius: 8px; padding: 8px 12px; font-size: 13px;
+	font-family: var(--font-interface); background: var(--background-primary);
+	color: var(--text-normal); outline: none; min-height: 34px; max-height: 150px;
+	line-height: 1.5; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.hermes-chat-input:focus { border-color: var(--interactive-accent); box-shadow: 0 0 0 2px rgba(var(--interactive-accent-rgb), 0.2); }
+.hermes-chat-input::placeholder { color: var(--text-faint); }
+.hermes-chat-input:disabled { opacity: 0.5; cursor: not-allowed; }
+.hermes-input-btns { display: flex; gap: 4px; }
+
+/* ==================== 对话列表 ==================== */
+.conversation-list { padding: 8px; }
+.conv-list-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.conv-list-title { font-size: 12px; font-weight: 600; color: var(--text-normal); }
+.conv-list-search { width: 100%; padding: 4px 8px; border: 1px solid var(--background-modifier-border); border-radius: 4px; font-size: 11px; margin-bottom: 6px; background: var(--background-primary); color: var(--text-normal); box-sizing: border-box; }
+.conv-list-items { display: flex; flex-direction: column; gap: 2px; }
+.conv-list-empty { font-size: 12px; color: var(--text-muted); padding: 12px; text-align: center; }
+.conv-list-item {
+	padding: 6px 8px; border-radius: 6px; cursor: pointer;
+	transition: background 0.1s; display: flex; flex-direction: column; gap: 1px;
+}
+.conv-list-item:hover { background: var(--background-modifier-hover); }
+.conv-list-item-active { background: var(--background-modifier-active); }
+.conv-item-name { font-size: 12px; font-weight: 500; color: var(--text-normal); }
+.conv-item-meta { font-size: 10px; color: var(--text-muted); }
+.conv-context-menu {
+	position: fixed; z-index: 9999; background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border); border-radius: 6px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.15); padding: 4px; min-width: 120px;
+}
+.conv-menu-item { padding: 6px 12px; font-size: 12px; cursor: pointer; border-radius: 4px; }
+.conv-menu-item:hover { background: var(--background-modifier-hover); }
+.conv-menu-danger:hover { background: var(--text-error); color: #fff; }
+
+/* ==================== 项目看板 ==================== */
+.board-container { display: flex; flex-direction: column; height: 100%; background: var(--background-primary); }
+.board-header { padding: 12px 14px; border-bottom: 1px solid var(--background-modifier-border); background: var(--background-secondary); flex-shrink: 0; }
+.board-input-area { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.board-project-input {
+	width: 100%; min-height: 60px; resize: vertical;
+	border: 1px solid var(--background-modifier-border); border-radius: 8px;
+	padding: 8px 12px; font-size: 12px; font-family: var(--font-interface);
+	background: var(--background-primary); color: var(--text-normal);
+	box-sizing: border-box;
+}
+.board-project-input:focus { border-color: var(--interactive-accent); outline: none; }
+.board-action-btns { display: flex; gap: 6px; }
+
+/* 看板三列 */
+.board-columns { flex: 1; display: flex; gap: 8px; padding: 12px; overflow-x: auto; }
+.board-column {
+	flex: 1; min-width: 220px; display: flex; flex-direction: column;
+	background: var(--background-secondary); border-radius: 10px;
+	border: 1px solid var(--background-modifier-border);
+}
+.board-column-header {
+	display: flex; align-items: center; justify-content: space-between;
+	padding: 10px 12px; border-bottom: 2px solid var(--background-modifier-border);
+}
+.board-column-title { font-weight: 600; font-size: 13px; }
+.board-column-count { background: var(--background-modifier-border); padding: 1px 8px; border-radius: 10px; font-size: 11px; }
+.board-column-list { flex: 1; padding: 6px; overflow-y: auto; min-height: 60px; }
+.board-column-empty { font-size: 12px; color: var(--text-muted); text-align: center; padding: 20px; }
+.board-drop-zone { background: rgba(var(--interactive-accent-rgb), 0.08); }
+
+/* 任务卡片 */
+.task-card {
+	background: var(--background-primary); border: 1px solid var(--background-modifier-border);
+	border-radius: 8px; padding: 10px; margin-bottom: 6px; cursor: grab;
+	transition: box-shadow 0.15s, transform 0.1s;
+}
+.task-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.task-card-dragging { opacity: 0.5; transform: rotate(2deg); }
+.task-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+.task-card-title { font-weight: 600; font-size: 12px; color: var(--text-normal); flex: 1; }
+.task-card-agent { font-size: 10px; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.agent-tag-hermes { background: rgba(76,175,80,0.15); color: #4caf50; }
+.agent-tag-cc { background: rgba(156,39,176,0.15); color: #9c27b0; }
+.task-card-reason { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; }
+.task-card-desc { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-card-progress-area { margin-bottom: 6px; }
+.task-card-progress-bar { height: 4px; background: var(--background-modifier-border); border-radius: 2px; overflow: hidden; }
+.task-card-progress-fill { height: 100%; background: var(--interactive-accent); border-radius: 2px; transition: width 0.3s; }
+.task-card-footer { display: flex; gap: 4px; align-items: center; }
+.task-card-status-select, .task-card-agent-select { font-size: 10px; padding: 2px 4px; border: 1px solid var(--background-modifier-border); border-radius: 4px; background: var(--background-primary); color: var(--text-normal); }
+.task-card-delete-btn { background: none; border: none; cursor: pointer; font-size: 12px; padding: 2px 4px; opacity: 0.4; margin-left: auto; }
+.task-card-delete-btn:hover { opacity: 1; color: var(--text-error); }
+
+/* ==================== 状态面板 ==================== */
+.dashboard-container { display: flex; flex-direction: column; height: 100%; background: var(--background-primary); overflow-y: auto; }
+.dashboard-header { padding: 12px 14px; border-bottom: 1px solid var(--background-modifier-border); background: var(--background-secondary); }
+.dashboard-summary { padding: 10px 14px; }
+.dashboard-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dashboard-summary-item {
+	background: var(--background-secondary); border: 1px solid var(--background-modifier-border);
+	border-radius: 8px; padding: 12px; text-align: center;
+}
+.summary-value { font-size: 22px; font-weight: 700; color: var(--text-normal); }
+.summary-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.dashboard-cards { padding: 0 14px; display: flex; flex-direction: column; gap: 12px; }
+.dashboard-card { border-radius: 10px; overflow: hidden; }
+.dashboard-refresh { padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+.dashboard-auto-refresh { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; cursor: pointer; }
+
+/* Agent 状态栏 */
+.agent-status-bar {
+	border: 1px solid var(--background-modifier-border); border-radius: 10px;
+	padding: 14px; background: var(--background-secondary);
+}
+.agent-hermes { border-left: 4px solid #4caf50; }
+.agent-cc { border-left: 4px solid #9c27b0; }
+.agent-status-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.agent-status-icon { font-size: 16px; }
+.agent-status-name { font-weight: 600; font-size: 14px; color: var(--text-normal); }
+.agent-status-badge { margin-left: auto; font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+.status-idle { background: rgba(128,128,128,0.15); color: #888; }
+.status-working { background: rgba(76,175,80,0.15); color: #4caf50; }
+.status-waiting { background: rgba(255,152,0,0.15); color: #ff9800; }
+
+.agent-status-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 12px; }
+.agent-status-label { color: var(--text-muted); min-width: 70px; }
+.agent-status-value { color: var(--text-normal); font-weight: 500; }
+.cost-value { color: #ff9800; }
+.cost-total { color: var(--text-muted); }
+
+.agent-progress-bar { flex: 1; height: 6px; background: var(--background-modifier-border); border-radius: 3px; overflow: hidden; }
+.agent-progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+.agent-progress-text { font-size: 11px; color: var(--text-muted); min-width: 32px; text-align: right; }
+
+/* ==================== 设置页 ==================== */
+.hermes-instructions {
+	background: var(--background-secondary); border: 1px solid var(--background-modifier-border);
+	border-radius: 8px; padding: 12px 16px; margin-top: 8px;
+}
+.hermes-instructions p { margin: 4px 0; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* ==================== 打字机终端效果 ==================== */
+.hermes-typing { display: flex; flex-direction: column; gap: 6px; }
+
+/* Thinking 区域（AI 的思考过程，类似 CLI 中的 extended thinking） */
+.hermes-typing-thinking {
+	display: none;
+	margin: 0;
+	padding: 8px 12px;
+	background: #0d0d1a;
+	border: 1px solid #1a1a3a;
+	border-radius: 6px;
+	color: #8888aa;
+	font-size: 11px;
+	line-height: 1.5;
+	font-family: var(--font-monospace);
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 200px;
+	overflow-y: auto;
+	opacity: 0.7;
+}
+.hermes-thinking-visible { display: block; }
+.hermes-thinking-done {
+	opacity: 0.4;
+	border-color: transparent;
+	cursor: pointer;
+}
+.hermes-thinking-done:hover { opacity: 0.7; }
+
+/* 主输出屏幕（终端风格暗色背景） */
+.hermes-typing-screen {
+	background: #1a1a2e;
+	border: 1px solid #2a2a4a;
+	border-radius: 8px;
+	padding: 12px 16px;
+	font-family: var(--font-monospace);
+	min-height: 40px;
+	position: relative;
+}
+.hermes-typing-text {
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-word;
+	color: #00ff88;
+	font-size: 13px;
+	line-height: 1.6;
+	font-family: var(--font-monospace);
+}
+.hermes-typing-screen::after {
+	content: "▊";
+	color: #00ff88;
+	font-family: var(--font-monospace);
+	font-size: 13px;
+	animation: hermes-cursor-blink 0.8s step-end infinite;
+	position: absolute;
+	margin-left: 2px;
+}
+@keyframes hermes-cursor-blink {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0; }
+}
+
+/* ==================== 进度条 ==================== */
+.hermes-typing-progress-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.hermes-typing-bar-wrap {
+	flex: 1;
+	height: 4px;
+	background: var(--background-modifier-border);
+	border-radius: 2px;
+	overflow: hidden;
+}
+.hermes-typing-bar {
+	height: 100%;
+	width: 30%;
+	background: linear-gradient(90deg, #4caf50, #00ff88);
+	border-radius: 2px;
+	animation: hermes-progress-indeterminate 1.5s ease-in-out infinite;
+}
+@keyframes hermes-progress-indeterminate {
+	0% { transform: translateX(-100%); }
+	100% { transform: translateX(400%); }
+}
+.hermes-typing-bar-done {
+	animation: none !important;
+	background: linear-gradient(90deg, #4caf50, #00ff88) !important;
+	transition: width 0.3s;
+}
+
+/* ==================== Token 计数 ==================== */
+.hermes-typing-tokens {
+	font-size: 11px;
+	color: #00ff88;
+	font-family: var(--font-monospace);
+	white-space: nowrap;
+	opacity: 0.8;
+}
+.hermes-tokens-final {
+	color: var(--text-muted) !important;
+	opacity: 0.6;
+}
+
+/* ==================== 完成后的 Markdown 渲染 ==================== */
+.hermes-typing-rendered {
+	animation: hermes-fade-in 0.3s ease;
+}
+.hermes-typing-rendered p { margin: 0 0 8px 0; }
+.hermes-typing-rendered p:last-child { margin-bottom: 0; }
+.hermes-typing-rendered pre {
+	background: var(--background-primary); border: 1px solid var(--background-modifier-border);
+	border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 12px; margin: 8px 0;
+}
+.hermes-typing-rendered code {
+	font-family: var(--font-monospace); font-size: 12px; background: var(--background-primary-alt); padding: 1px 5px; border-radius: 3px;
+}
+.hermes-typing-rendered pre code { background: none; padding: 0; border-radius: 0; }
+.hermes-typing-rendered ul, .hermes-typing-rendered ol { padding-left: 20px; margin: 6px 0; }
+.hermes-typing-rendered blockquote {
+	border-left: 3px solid var(--interactive-accent); margin: 8px 0;
+	padding: 4px 12px; color: var(--text-muted); background: var(--background-primary); border-radius: 0 4px 4px 0;
+}
+.hermes-typing-rendered table { border-collapse: collapse; margin: 8px 0; font-size: 12px; width: 100%; }
+.hermes-typing-rendered th, .hermes-typing-rendered td { border: 1px solid var(--background-modifier-border); padding: 5px 10px; text-align: left; }
+.hermes-typing-rendered th { background: var(--background-secondary-alt); font-weight: 600; }
+.hermes-typing-rendered hr { border: none; border-top: 1px solid var(--background-modifier-border); margin: 12px 0; }
+.hermes-typing-rendered a { color: var(--link-color); text-decoration: none; }
+.hermes-typing-rendered a:hover { text-decoration: underline; }
+.hermes-typing-rendered img { max-width: 100%; border-radius: 6px; margin: 4px 0; }
+.hermes-typing-rendered strong { font-weight: 600; }
+.hermes-typing-rendered em { font-style: italic; }
+.hermes-typing-rendered h1, .hermes-typing-rendered h2, .hermes-typing-rendered h3, .hermes-typing-rendered h4 { margin: 12px 0 6px 0; font-weight: 600; line-height: 1.3; color: var(--text-normal); }
+.hermes-typing-rendered h1 { font-size: 18px; border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 4px; }
+.hermes-typing-rendered h2 { font-size: 16px; }
+.hermes-typing-rendered h3 { font-size: 14px; }
+.hermes-typing-rendered h4 { font-size: 13px; }

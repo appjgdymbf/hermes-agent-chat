@@ -1,0 +1,10 @@
+{
+  "id": "hermes-agent-chat",
+  "name": "Hermes Agent V2",
+  "version": "2.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "双Agent智能聊天助手 - Hermes + Claude Code 协作，支持项目看板、状态面板、文件上传、流式对话",
+  "author": "",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}
